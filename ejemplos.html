@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejemplos en C++ — Funciones</title>
+
+  <style>
+    :root{
+      --bg:#ffffff; /* FONDO BLANCO TOTAL */
+      --card:#ffffff;
+      --accent:#2764ff;
+      --muted:#6b7280;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    body{
+      margin:0;
+      background: var(--bg);
+      color:#0b1320;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* NAV */
+    nav{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      padding:12px;
+    }
+    nav a{
+      text-decoration:none;
+      color:white;
+      background:var(--accent);
+      padding:8px 14px;
+      border-radius:999px;
+      font-weight:600;
+      box-shadow: 0 3px 8px rgba(39,100,255,0.12);
+    }
+    nav a.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(39,100,255,0.15);
+      box-shadow:none;
+    }
+
+    /* HEADER TOTALMENTE BLANCO */
+    header{
+      padding:28px 18px;
+      text-align:center;
+      background:white;
+      border-bottom: 1px solid rgba(39,100,255,0.08);
+    }
+    header h1{
+      margin:0;
+      font-size:28px;
+      color:#092056;
+    }
+    header p{
+      margin:8px 0 0;
+      color:#555;
+      font-size:15px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:26px auto;
+      padding:0 18px 80px;
+      display:grid;
+      grid-template-columns: 1fr 350px;
+      gap:20px;
+    }
+
+    /* TARJETAS */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 8px 30px rgba(12,20,40,0.06);
+      margin-bottom:18px;
+    }
+
+    .card h2{
+      margin-top:0;
+      color:#092056;
+      margin-bottom:8px;
+    }
+
+    .muted{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    pre.code{
+      background:#0b1220;
+      color:#d6f3ff;
+      padding:14px;
+      border-radius:8px;
+      overflow:auto;
+      font-size:13px;
+      line-height:1.4;
+      margin-top:12px;
+    }
+
+    .btn-inline{
+      display:inline-block;
+      text-decoration:none;
+      background:var(--accent);
+      color:white;
+      padding:8px 12px;
+      border-radius:8px;
+      margin-top:10px;
+      font-weight:600;
+      box-shadow:0 6px 18px rgba(39,100,255,0.08);
+    }
+
+    aside{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .hint{
+      background:white;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid rgba(39,100,255,0.10);
+      font-size:14px;
+    }
+
+    @media (max-width:1000px){
+      .container{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html" class="secondary">Inicio</a>
+    <a href="diseño.html">Diseño</a>
+    <a href="implementacion.html">Implementación</a>
+    <a href="ejemplos.html">Ejemplos</a>
+    <a href="compilador.html" class="secondary">Compilador</a>
+  </nav>
+
+  <h1>Ejemplos de Funciones en C++</h1>
+  <p>Ejemplos claros y prácticos para aprender funciones en C++</p>
+</header>
+
+<div class="container">
+
+  <!-- ========================= -->
+  <!--  LISTA DE 15 EJEMPLOS     -->
+  <!-- ========================= -->
+
+  <main>
+
+    <!-- EJEMPLO 1 -->
+    <section class="card">
+      <h2>1. Función que imprime un saludo</h2>
+      <pre class="code">void saludar() {
+  cout << "Hola mundo";
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 2 -->
+    <section class="card">
+      <h2>2. Función que devuelve un número al cuadrado</h2>
+      <pre class="code">int cuadrado(int x) {
+  return x * x;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 3 -->
+    <section class="card">
+      <h2>3. Función con condicional</h2>
+      <pre class="code">string mayorEdad(int edad) {
+  if (edad >= 18)
+    return "Mayor";
+  return "Menor";
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 4 -->
+    <section class="card">
+      <h2>4. Sumar dos números</h2>
+      <pre class="code">int sumar(int a, int b) {
+  return a + b;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 5 -->
+    <section class="card">
+      <h2>5. Calcular área de un círculo</h2>
+      <pre class="code">float areaCirculo(float r) {
+  return 3.1416 * r * r;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 6 -->
+    <section class="card">
+      <h2>6. Devolver si un número es par</h2>
+      <pre class="code">bool esPar(int n) {
+  return n % 2 == 0;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 7 -->
+    <section class="card">
+      <h2>7. Obtener mayor de dos números</h2>
+      <pre class="code">int mayor(int a, int b) {
+  return (a > b) ? a : b;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 8 -->
+    <section class="card">
+      <h2>8. Convertir Celsius a Fahrenheit</h2>
+      <pre class="code">float convertir(float c) {
+  return (c * 9/5) + 32;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 9 -->
+    <section class="card">
+      <h2>9. Repetir mensaje N veces</h2>
+      <pre class="code">void repetir(string msg, int n) {
+  for(int i=0; i<n; i++)
+    cout << msg << endl;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 10 -->
+    <section class="card">
+      <h2>10. Calcular promedio</h2>
+      <pre class="code">float promedio(float a, float b, float c) {
+  return (a + b + c) / 3;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 11 -->
+    <section class="card">
+      <h2>11. Elevar a una potencia</h2>
+      <pre class="code">int potencia(int base, int exp) {
+  int r = 1;
+  for(int i=0; i<exp; i++) r *= base;
+  return r;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 12 -->
+    <section class="card">
+      <h2>12. Mostrar números del 1 al n</h2>
+      <pre class="code">void contar(int n) {
+  for(int i=1; i<=n; i++)
+    cout << i << " ";
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 13 -->
+    <section class="card">
+      <h2>13. Invertir un número</h2>
+      <pre class="code">int invertir(int n) {
+  int r = 0;
+  while(n>0){
+    r = r*10 + n%10;
+    n /= 10;
+  }
+  return r;
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 14 -->
+    <section class="card">
+      <h2>14. Validar contraseña simple</h2>
+      <pre class="code">bool validar(string pass) {
+  return pass == "1234";
+}</pre>
+    </section>
+
+    <!-- EJEMPLO 15 -->
+    <section class="card">
+      <h2>15. Obtener la suma de un arreglo</h2>
+      <pre class="code">int sumarArray(int a[], int tam) {
+  int s = 0;
+  for(int i=0; i<tam; i++) s += a[i];
+  return s;
+}</pre>
+    </section>
+
+  </main>
+
+  <!-- BARRA DERECHA -->
+  <aside>
+
+    <div class="hint">
+      <b>¿Cómo usar estos ejemplos?</b><br>
+      Copia cada función en un archivo .cpp y ejecútala desde tu compilador favorito.
+    </div>
+
+    <div class="hint">
+      <b>Consejo:</b><br>
+      Practica modificando valores y observa cómo cambian los resultados.
+    </div>
+
+    <div class="hint">
+      <b>Tip rápido:</b><br>
+      Las funciones te permiten dividir tu programa en partes fáciles de entender.
+    </div>
+
+  </aside>
+
+</div>
+
+</body>
+</html>

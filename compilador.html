@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Compilador C++ — Funciones</title>
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --card: #ffffff;
+      --accent: #2764ff;
+      --muted: #6b7280;
+      --radius: 12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    /* Reset ligero */
+    *{ box-sizing: border-box; }
+
+    body{
+      margin:0;
+      background: var(--bg);
+      color: #0b1320;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* NAV */
+    nav{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      padding:12px;
+    }
+    nav a{
+      text-decoration:none;
+      color:white;
+      background:var(--accent);
+      padding:8px 14px;
+      border-radius:999px;
+      font-weight:600;
+      box-shadow: 0 3px 8px rgba(39,100,255,0.12);
+    }
+    nav a.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(39,100,255,0.12);
+      box-shadow:none;
+    }
+
+    /* HEADER */
+    header{
+      padding:22px 18px;
+      text-align:center;
+      background: white;
+      border-bottom: 1px solid rgba(39,100,255,0.08);
+    }
+    header h1{
+      margin:0;
+      font-size:24px;
+      color:#092056;
+    }
+    header p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* MAIN CARD */
+    .container{
+      max-width:1000px;
+      margin:26px auto;
+      padding:22px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow: 0 8px 30px rgba(12,20,40,0.06);
+    }
+
+    .toolbar{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:12px;
+      flex-wrap:wrap;
+    }
+
+    select#selector{
+      flex:1 1 360px;
+      padding:10px;
+      border-radius:10px;
+      border:1px solid rgba(0,0,0,0.06);
+      font-size:14px;
+    }
+
+    button.run{
+      background:var(--accent);
+      color:white;
+      padding:10px 16px;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow: 0 6px 18px rgba(39,100,255,0.08);
+    }
+    button.run:disabled{
+      opacity:0.6;
+      cursor:not-allowed;
+    }
+
+    textarea#code{
+      width:100%;
+      min-height:320px;
+      border-radius:10px;
+      padding:12px;
+      border:1px solid rgba(0,0,0,0.06);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Source Code Pro", monospace;
+      font-size:13px;
+      resize:vertical;
+      background:#0b1220;
+      color:#d6f3ff;
+    }
+
+    .output {
+      margin-top:14px;
+      background:#0b1220;
+      color:#cfe8ff;
+      padding:14px;
+      border-radius:10px;
+      min-height:140px;
+      white-space:pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Source Code Pro", monospace;
+      font-size:13px;
+      overflow:auto;
+    }
+
+    .meta{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    footer{
+      max-width:1000px;
+      margin:18px auto 40px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width:760px){
+      textarea#code{ min-height:240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="secondary">Inicio</a>
+    <a href="diseño.html">Diseño</a>
+    <a href="implementacion.html">Implementación</a>
+    <a href="ejemplos.html">Ejemplos</a>
+    <a href="compilador.html">Compilador</a>
+  </nav>
+
+  <header>
+    <h1>Compilador C++ — Funciones</h1>
+    <p>Selecciona un ejemplo, edítalo y ejecútalo ( Wandbox)</p>
+  </header>
+
+  <main class="container card">
+    <div class="toolbar">
+      <select id="selector" aria-label="Selecciona un ejemplo">
+        <option value="1">1. Función suma()</option>
+        <option value="2">2. Función resta()</option>
+        <option value="3">3. Función multiplicar()</option>
+        <option value="4">4. División segura()</option>
+        <option value="5">5. Número mayor()</option>
+        <option value="6">6. Área de un círculo()</option>
+        <option value="7">7. Convertir Celsius a Fahrenheit()</option>
+        <option value="8">8. Función saludo(nombre)</option>
+        <option value="9">9. Elevar al cuadrado()</option>
+        <option value="10">10. Sumar 3 números()</option>
+        <option value="11">11. Contar caracteres()</option>
+        <option value="12">12. Es par o impar()</option>
+        <option value="13">13. Promedio()</option>
+        <option value="14">14. Factorial()</option>
+        <option value="15">15. Fibonacci()</option>
+      </select>
+
+      <button id="runBtn" class="run">Compilar y ejecutar</button>
+    </div>
+
+    <textarea id="code" spellcheck="false" aria-label="Editor de código"></textarea>
+
+    <div class="meta">Salida / Mensajes del compilador:</div>
+    <div id="output" class="output">Salida aquí...</div>
+  </main>
+
+  <footer>
+    Nota: la compilación se realiza mediante un servicio remoto (Wandbox). Si la API cambia o hay límites, la ejecución puede fallar.
+  </footer>
+
+<script>
+/* Ejemplos de código (plantillas) */
+const ejemplos = {
+1: `#include <iostream>
+using namespace std;
+
+int suma(int a, int b){
+  return a + b;
+}
+
+int main(){
+  cout << "Suma: " << suma(5,7) << endl;
+  return 0;
+}`,
+
+2: `#include <iostream>
+using namespace std;
+
+int resta(int a, int b){
+  return a - b;
+}
+
+int main(){
+  cout << "Resta: " << resta(10,4) << endl;
+  return 0;
+}`,
+
+3: `#include <iostream>
+using namespace std;
+
+int multiplicar(int a, int b){
+  return a * b;
+}
+
+int main(){
+  cout << "Multiplicación: " << multiplicar(3,6) << endl;
+  return 0;
+}`,
+
+4: `#include <iostream>
+#include <optional>
+using namespace std;
+
+optional<float> dividir(float a, float b){
+  if (b == 0.0f) return nullopt;
+  return a / b;
+}
+
+int main(){
+  auto r = dividir(10, 0);
+  if(r) cout << "División: " << *r << endl;
+  else cout << "Error: división por cero" << endl;
+  return 0;
+}`,
+
+5: `#include <iostream>
+using namespace std;
+
+int mayor(int a, int b){
+  return (a > b ? a : b);
+}
+
+int main(){
+  cout << "Mayor: " << mayor(9,3) << endl;
+  return 0;
+}`,
+
+6: `#include <iostream>
+using namespace std;
+
+float area(float r){
+  const float PI = 3.14159265f;
+  return PI * r * r;
+}
+
+int main(){
+  cout << "Área: " << area(5.0f) << endl;
+  return 0;
+}`,
+
+7: `#include <iostream>
+using namespace std;
+
+float convertir(float c){
+  return (c * 9.0f/5.0f) + 32.0f;
+}
+
+int main(){
+  cout << "Fahrenheit: " << convertir(30.0f) << endl;
+  return 0;
+}`,
+
+8: `#include <iostream>
+#include <string>
+using namespace std;
+
+void saludo(const string &nombre){
+  cout << "Hola " << nombre << "!" << endl;
+}
+
+int main(){
+  saludo("Ramiro");
+  return 0;
+}`,
+
+9: `#include <iostream>
+using namespace std;
+
+int cuadrado(int n){
+  return n * n;
+}
+
+int main(){
+  cout << "Cuadrado: " << cuadrado(9) << endl;
+  return 0;
+}`,
+
+10: `#include <iostream>
+using namespace std;
+
+int suma3(int a,int b,int c){
+  return a+b+c;
+}
+
+int main(){
+  cout << "Suma de 3: " << suma3(4,6,8) << endl;
+  return 0;
+}`,
+
+11: `#include <iostream>
+#include <string>
+using namespace std;
+
+int contar(const string &t){
+  return (int)t.length();
+}
+
+int main(){
+  cout << "Caracteres: " << contar("ChatGPT") << endl;
+  return 0;
+}`,
+
+12: `#include <iostream>
+using namespace std;
+
+bool esPar(int n){
+  return n%2==0;
+}
+
+int main(){
+  cout << (esPar(7) ? "Par" : "Impar") << endl;
+  return 0;
+}`,
+
+13: `#include <iostream>
+using namespace std;
+
+float promedio(float a, float b, float c){
+  return (a+b+c)/3.0f;
+}
+
+int main(){
+  cout << "Promedio: " << promedio(7.0f,9.0f,10.0f) << endl;
+  return 0;
+}`,
+
+14: `#include <iostream>
+using namespace std;
+
+int factorial(int n){
+  int r=1;
+  for(int i=1;i<=n;i++) r*=i;
+  return r;
+}
+
+int main(){
+  cout << "Factorial: " << factorial(5) << endl;
+  return 0;
+}`,
+
+15: `#include <iostream>
+using namespace std;
+
+int fibonacci(int n){
+  if(n<2) return n;
+  return fibonacci(n-1)+fibonacci(n-2);
+}
+
+int main(){
+  cout << "Fibonacci(8): " << fibonacci(8) << endl;
+  return 0;
+}`
+};
+
+/* Elementos DOM */
+const selector = document.getElementById('selector');
+const codeEl = document.getElementById('code');
+const outputEl = document.getElementById('output');
+const runBtn = document.getElementById('runBtn');
+
+/* Cargar ejemplo inicial */
+function loadExample(key){
+  const src = ejemplos[key] || '';
+  codeEl.value = src;
+  outputEl.textContent = 'Salida aquí...';
+}
+loadExample(1);
+
+/* cambiar al seleccionar */
+selector.addEventListener('change', e => {
+  loadExample(e.target.value);
+});
+
+async function runCode(){
+  const code = codeEl.value;
+  runBtn.disabled = true;
+  runBtn.textContent = 'Compilando...';
+  outputEl.textContent = 'Compilando y ejecutando — espera por favor...\n';
+
+  try{
+    const payload = {
+      code: code,
+     
+      compiler: "gcc-head",
+      options: "warning,gnu++17",
+      stdin: ""
+    };
+
+    const resp = await fetch("https://wandbox.org/api/compile.json", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (!resp.ok) {
+      const txt = await resp.text();
+      outputEl.textContent = 'Error en la petición: ' + resp.status + ' — ' + txt;
+      runBtn.disabled = false;
+      runBtn.textContent = 'Compilar y ejecutar';
+      return;
+    }
+
+    const data = await resp.json();
+
+    // Prioriza mostrar salida del programa; si no hay, mostrar mensajes del compilador
+    const progOut = data.program_output || "";
+    const compilerMsg = data.compiler_message || "";
+    const runtimeMsg = data.compiler_error || data.status || "";
+
+    let result = "";
+
+    if (compilerMsg && compilerMsg.trim()) {
+      result += "=== Mensajes del compilador ===\n" + compilerMsg + "\n";
+    }
+    if (progOut && progOut.trim()) {
+      result += "=== Salida del programa ===\n" + progOut + "\n";
+    }
+    if (!compilerMsg && !progOut) {
+      result += "=== Respuesta ===\n" + JSON.stringify(data, null, 2);
+    }
+
+    outputEl.textContent = result;
+
+  } catch (err){
+    outputEl.textContent = 'Error al compilar/ejecutar: ' + err.message;
+  } finally {
+    runBtn.disabled = false;
+    runBtn.textContent = 'Compilar y ejecutar';
+  }
+}
+
+runBtn.addEventListener('click', runCode);
+</script>
+
+</body>
+</html>

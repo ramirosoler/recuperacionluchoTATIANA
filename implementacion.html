@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Implementación de Funciones — C++</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --accent:#2764ff;
+      --muted:#6b7280;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+
+    body{
+      margin:0;
+      background: var(--bg);
+      color:#0b1320;
+      line-height:1.5;
+    }
+
+    /* NAV */
+    nav{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      padding:12px;
+    }
+    nav a{
+      text-decoration:none;
+      color:white;
+      background:var(--accent);
+      padding:8px 14px;
+      border-radius:999px;
+      font-weight:600;
+      box-shadow: 0 3px 8px rgba(39,100,255,0.12);
+    }
+    nav a.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(39,100,255,0.15);
+      box-shadow:none;
+    }
+
+    /* HEADER */
+    header{
+      padding:28px 18px;
+      text-align:center;
+      background:white;
+      border-bottom:1px solid rgba(39,100,255,0.12);
+    }
+    header h1{
+      margin:0;
+      font-size:28px;
+      color:#092056;
+    }
+    header p{
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    /* GRID PRINCIPAL */
+    main.container{
+      max-width:1100px;
+      margin:26px auto;
+      padding:0 18px 80px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:20px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:0 8px 30px rgba(12,20,40,0.06);
+    }
+
+    h2{
+      margin-top:0;
+      color:#092056;
+      font-size:22px;
+    }
+
+    p.muted{
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    pre{
+      background:#0b1220;
+      color:#d6f3ff;
+      padding:12px;
+      border-radius:8px;
+      overflow:auto;
+      font-size:14px;
+      font-family:"Source Code Pro", monospace;
+    }
+
+    ul{
+      padding-left:20px;
+      color:var(--muted);
+    }
+
+    ul li{
+      margin:8px 0;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="secondary">Inicio</a>
+    <a href="diseño.html">Diseño</a>
+    <a href="implementacion.html">Implementación</a>
+    <a href="ejemplos.html">Ejemplos</a>
+    <a href="compilador.html" class="secondary">Compilador</a>
+  </nav>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Implementación de Funciones en C++</h1>
+    <p>Declaración, definición, llamada y técnicas avanzadas.</p>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+
+    <section class="card">
+      <h2>1. Declaración (prototipo)</h2>
+      <p class="muted">La declaración informa al compilador de la existencia de la función antes de usarla.</p>
+      <pre>int sumar(int a, int b);</pre>
+
+      <h2>2. Definición</h2>
+      <p class="muted">Aquí se escribe el cuerpo de la función.</p>
+      <pre>int sumar(int a, int b) {
+  return a + b;
+}</pre>
+
+      <h2>3. Llamada</h2>
+      <pre>int resultado = sumar(3, 4);</pre>
+
+      <h2>4. Paso de parámetros</h2>
+      <pre>// Por valor
+void porValor(int x) { x = 99; }
+
+// Por referencia
+void porRef(int &x) { x = 99; }
+
+// Por puntero
+void porPuntero(int *p) { if (p) *p = 99; }</pre>
+
+      <h2>5. Parámetros constantes</h2>
+      <pre>void procesar(const std::string &texto) {
+  // texto no puede modificarse
+}</pre>
+
+      <h2>6. Parámetros por defecto</h2>
+      <pre>int potencia(int base, int exp = 2) { return pow(base, exp); }</pre>
+
+      <h2>7. inline, static, noexcept</h2>
+      <pre>inline int doble(int x) noexcept { return x * 2; }</pre>
+
+      <h2>8. Sobrecarga</h2>
+      <pre>int max(int a, int b);
+double max(double a, double b);</pre>
+
+      <h2>9. Templates</h2>
+      <pre>template&lt;typename T&gt;
+T mayor(T a, T b) { return (a > b) ? a : b; }</pre>
+
+      <h2>10. Recursividad</h2>
+      <pre>int factorial(int n){
+  if(n <= 1) return 1;
+  return n * factorial(n - 1);
+}</pre>
+
+      <h2>11. Manejo de errores con optional</h2>
+      <pre>#include &lt;optional&gt;
+
+std::optional&lt;double&gt; dividir(double a, double b){
+  if(b == 0) return std::nullopt;
+  return a / b;
+}</pre>
+
+      <h2>12. Organización en .h y .cpp</h2>
+      <pre>// calculos.h
+int sumar(int a, int b);
+
+// calculos.cpp
+#include "calculos.h"
+int sumar(int a, int b){ return a + b; }</pre>
+
+      <h2>13. Buenas prácticas</h2>
+      <ul>
+        <li>Una función debe tener una sola responsabilidad.</li>
+        <li>Usa const siempre que sea posible.</li>
+        <li>Evita modificar parámetros sin necesidad.</li>
+        <li>Valida entradas.</li>
+      </ul>
+
+      <h2>14. Ejemplo completo</h2>
+      <pre>template &lt;typename T&gt;
+std::optional&lt;T&gt; encontrarMaximo(const std::vector&lt;T&gt;& v){
+  if(v.empty()) return std::nullopt;
+  T mayor = v[0];
+  for(const T &x : v) if(x > mayor) mayor = x;
+  return mayor;
+}</pre>
+
+      <h2>15. Ejercicios sugeridos</h2>
+      <ul>
+        <li>Crear función que detecta palíndromos.</li>
+        <li>Crear función recursiva para sumar dígitos.</li>
+        <li>Template para intercambiar dos valores.</li>
+      </ul>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

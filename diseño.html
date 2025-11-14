@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funciones en C++ — Diseño e Implementación</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --accent:#2764ff;
+      --muted:#6b7280;
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+
+    body{
+      margin:0;
+      background: var(--bg);
+      color:#0b1320;
+      line-height:1.5;
+    }
+
+    /* NAV */
+    nav{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      padding:12px;
+    }
+    nav a{
+      text-decoration:none;
+      color:white;
+      background:var(--accent);
+      padding:8px 14px;
+      border-radius:999px;
+      font-weight:600;
+      box-shadow: 0 3px 8px rgba(39,100,255,0.12);
+    }
+    nav a.secondary{
+      background:transparent;
+      color:var(--accent);
+      border:1px solid rgba(39,100,255,0.15);
+      box-shadow:none;
+    }
+
+    /* HEADER */
+    header{
+      padding:28px 18px;
+      text-align:center;
+      background:white;
+      border-bottom:1px solid rgba(39,100,255,0.12);
+    }
+    header h1{
+      margin:0;
+      font-size:28px;
+      color:#092056;
+    }
+    header p{
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    /* MAIN GRID */
+    main.container{
+      max-width:1100px;
+      margin:26px auto;
+      padding:0 18px 80px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:0 8px 30px rgba(12,20,40,0.06);
+      margin-bottom:22px;
+    }
+
+    h2{
+      margin-top:0;
+      color:#092056;
+      font-size:22px;
+    }
+
+    p.muted{
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    ul{
+      padding-left:20px;
+      color:var(--muted);
+    }
+    ul li{
+      margin:8px 0;
+    }
+
+    ol{
+      padding-left:20px;
+      color:var(--muted);
+    }
+    ol li{
+      margin:8px 0;
+    }
+
+    pre{
+      background:#0b1220;
+      color:#d6f3ff;
+      padding:14px;
+      border-radius:8px;
+      overflow:auto;
+      font-size:14px;
+      font-family:"Source Code Pro", monospace;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="secondary">Inicio</a>
+    <a href="diseño.html">Diseño</a>
+    <a href="implementacion.html">Implementación</a>
+    <a href="ejemplos.html">Ejemplos</a>
+    <a href="compilador.html" class="secondary">Compilador</a>
+  </nav>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Funciones en C++ — Diseño e Implementación</h1>
+    <p>Aprende cómo crear funciones claras, reutilizables y fáciles de mantener.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- ¿POR QUÉ USAR FUNCIONES? -->
+    <section class="card">
+      <h2>¿Por qué usar funciones?</h2>
+      <p class="muted">
+        Las funciones dividen un programa en piezas pequeñas y manejables. Permiten
+        <strong>reutilizar</strong> código, <strong>probar</strong> partes por separado y mejorar la legibilidad.
+        En proyectos grandes, un buen diseño de funciones reduce errores y facilita el mantenimiento.
+      </p>
+    </section>
+
+    <!-- ANATOMÍA DE UNA FUNCIÓN -->
+    <section class="card">
+      <h2>Anatomía de una función (en C++)</h2>
+      <p class="muted">Una función típica tiene:</p>
+
+      <ul>
+        <li><strong>Tipo de retorno:</strong> el tipo que devuelve (int, void, etc.).</li>
+        <li><strong>Nombre:</strong> describe su propósito (sumar, esPar...).</li>
+        <li><strong>Parámetros:</strong> entradas por valor, referencia o puntero.</li>
+        <li><strong>Cuerpo:</strong> la lógica que ejecuta.</li>
+      </ul>
+    </section>
+
+    <!-- DECLARACIÓN/DEFINICIÓN -->
+    <section class="card">
+      <h2>Declaración vs Definición vs Prototipo</h2>
+      <p class="muted">
+        <strong>Prototipo/Declaración:</strong> informa al compilador de la función antes de usarla.  
+        <strong>Definición:</strong> contiene el código real.
+      </p>
+
+      <pre>
+/* Prototipo (declaración) */
+int sumar(int a, int b);
+
+/* Definición */
+int sumar(int a, int b) {
+  return a + b;
+}
+      </pre>
+    </section>
+
+    <!-- TIPOS DE PARÁMETROS -->
+    <section class="card">
+      <h2>Tipos de parámetros</h2>
+      <p class="muted">
+        <strong>Por valor:</strong> recibe una copia.  
+        <strong>Por referencia (&):</strong> modifica la variable original.  
+        <strong>Puntero:</strong> permite manejar memoria o nulos.
+      </p>
+
+      <pre>
+void porValor(int x) { x = 99; }
+void porRef(int &x) { x = 99; }
+void porPuntero(int *p) { if(p) *p = 99; }
+      </pre>
+    </section>
+
+    <!-- DISEÑO DE FUNCIONES -->
+    <section class="card">
+      <h2>Diseño de funciones — Paso a paso</h2>
+      <ol>
+        <li><strong>Responsabilidad única:</strong> una función = una tarea.</li>
+        <li><strong>Nombre claro:</strong> expresar qué hace.</li>
+        <li><strong>Pocos parámetros:</strong> si son muchos, usar struct.</li>
+        <li><strong>Decidir paso:</strong> valor, referencia, const referencia.</li>
+        <li><strong>Manejar errores:</strong> optional, códigos o excepciones.</li>
+        <li><strong>Documentar:</strong> entradas, salidas y efectos.</li>
+      </ol>
+    </section>
+
+    <!-- EJEMPLO COMPLETO -->
+    <section class="card">
+      <h2>Ejemplo práctico: función calcularPromedio</h2>
+      <p class="muted">
+        Diseñemos una función para calcular el promedio de un vector de números.
+      </p>
+
+      <pre>
+#include &lt;vector&gt;
+#include &lt;optional&gt;
+
+std::optional&lt;double&gt; calcularPromedio(const std::vector&lt;double&gt;& nums) {
+  if(nums.empty()) return std::nullopt;
+  double suma = 0.0;
+  for(double v : nums) suma += v;
+  return suma / nums.size();
+}
+      </pre>
+    </section>
+
+    <!-- BUENAS PRÁCTICAS -->
+    <section class="card">
+      <h2>Buenas prácticas rápidas</h2>
+      <ul>
+        <li>Usa <code>const</code> en parámetros y variables.</li>
+        <li>Prefiere referencias constantes para objetos grandes.</li>
+        <li>Evita funciones muy largas.</li>
+        <li>No generes efectos secundarios inesperados.</li>
+        <li>Documenta entradas, salidas y errores.</li>
+      </ul>
+    </section>
+
+    <!-- EJEMPLO SIMPLE -->
+    <section class="card">
+      <h2>Ejemplo completo y simple</h2>
+
+      <pre>
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;optional&gt;
+
+std::optional&lt;double&gt; calcularPromedio(const std::vector&lt;double&gt;& nums) {
+  if(nums.empty()) return std::nullopt;
+  double suma = 0.0;
+  for(double v : nums) suma += v;
+  return suma / nums.size();
+}
+
+int main() {
+  std::vector&lt;double&gt; datos = {3.5, 4.0, 5.0};
+  auto prom = calcularPromedio(datos);
+
+  if(prom) std::cout &lt;&lt; "Promedio: " &lt;&lt; *prom &lt;&lt; "\n";
+  else std::cout &lt;&lt; "No hay datos\n";
+
+  return 0;
+}
+      </pre>
+    </section>
+
+    <!-- RESUMEN -->
+    <section class="card">
+      <h2>Resumen rápido (cheat-sheet)</h2>
+      <p class="muted">
+        - Nombre claro  
+        - Una sola responsabilidad  
+        - Parámetros mínimos  
+        - Usar const  
+        - Evitar copias grandes  
+        - Documentar  
+      </p>
+    </section>
+
+  </main>
+
+</body>
+</html>
